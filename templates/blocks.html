@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% set title = "Blocks" %}
+{% block content %}
+
+<div class="row g-3">
+  <div class="col-lg-4">
+    <div class="card soft">
+      <div class="card-body">
+        <h5>Add Block</h5>
+        <form method="post">
+          <label class="form-label">Block Name</label>
+          <input class="form-control" name="name" placeholder="A Block" required>
+          <button class="btn btn-dark mt-3 w-100"><i class="bi bi-plus-circle"></i> Add</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card soft">
+      <div class="card-body">
+        <h5>All Blocks</h5>
+        <table class="table table-hover align-middle">
+          <thead><tr><th>#</th><th>Name</th><th class="text-end">Action</th></tr></thead>
+          <tbody>
+          {% for b in blocks %}
+            <tr>
+              <td>{{ b.id }}</td>
+              <td>{{ b.name }}</td>
+              <td class="text-end">
+                <a class="btn btn-sm btn-outline-danger" href="{{ url_for('delete_block', block_id=b.id) }}"
+                   onclick="return confirm('Delete block?');">
+                  <i class="bi bi-trash"></i>
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

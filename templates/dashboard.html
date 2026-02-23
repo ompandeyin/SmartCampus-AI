@@ -1,0 +1,185 @@
+{% extends "base.html" %}
+{% set title = "SmartCampus AI Dashboard" %}
+
+{% block content %}
+
+<!-- ===== Dashboard Heading ===== -->
+<div class="mb-4">
+  <div class="d-flex align-items-center gap-3">
+    <h2 class="fw-bold mb-0">
+      🎓 SmartCampus AI Dashboard
+    </h2>
+    <span class="badge bg-success px-3 py-2">
+      AI Enabled
+    </span>
+  </div>
+
+  <p class="text-muted mt-2">
+    Smart AI-Enabled Campus Resource Intelligence System developed for LPU Project 2026.
+  </p>
+</div>
+
+<!-- ===== KPI Cards ===== -->
+<div class="row g-3">
+
+  <div class="col-md-2">
+    <div class="card kpi shadow-sm text-center">
+      <div class="card-body">
+        <div class="kpi-title">Blocks</div>
+        <div class="kpi-value">{{ stats.blocks }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-2">
+    <div class="card kpi shadow-sm text-center">
+      <div class="card-body">
+        <div class="kpi-title">Classrooms</div>
+        <div class="kpi-value">{{ stats.classrooms }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-2">
+    <div class="card kpi shadow-sm text-center">
+      <div class="card-body">
+        <div class="kpi-title">Courses</div>
+        <div class="kpi-value">{{ stats.courses }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-2">
+    <div class="card kpi shadow-sm text-center">
+      <div class="card-body">
+        <div class="kpi-title">Faculty</div>
+        <div class="kpi-value">{{ stats.faculty }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-2">
+    <div class="card kpi shadow-sm text-center">
+      <div class="card-body">
+        <div class="kpi-title">Students</div>
+        <div class="kpi-value">{{ stats.students }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-2">
+    <div class="card kpi shadow-sm text-center">
+      <div class="card-body">
+        <div class="kpi-title">Sessions</div>
+        <div class="kpi-value">{{ stats.sessions }}</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== Charts Section ===== -->
+<div class="row g-3 mt-4">
+
+  <!-- Block Chart -->
+  <div class="col-lg-6">
+    <div class="card soft shadow-sm">
+      <div class="card-body">
+        <h5 class="fw-semibold mb-3">
+          📊 Block Capacity Utilization (%)
+        </h5>
+        <canvas id="blockChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Faculty Chart -->
+  <div class="col-lg-6">
+    <div class="card soft shadow-sm">
+      <div class="card-body">
+        <h5 class="fw-semibold mb-3">
+          👩‍🏫 Faculty Workload Distribution (%)
+        </h5>
+        <canvas id="facultyChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+
+const blockLabels = {{ block_labels | tojson }};
+const blockValues = {{ block_values | tojson }};
+const facLabels = {{ fac_labels | tojson }};
+const facValues = {{ fac_values | tojson }};
+
+/* ===== Block Utilization Chart ===== */
+new Chart(document.getElementById("blockChart"), {
+    type: "bar",
+    data: {
+        labels: blockLabels,
+        datasets: [{
+            label: "Utilization %",
+            data: blockValues,
+            backgroundColor: "rgba(76,111,255,0.75)",
+            borderRadius: 8
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                labels: { color: "#ffffff" }
+            }
+        },
+        scales: {
+            x: {
+                ticks: { color: "#ffffff" }
+            },
+            y: {
+                beginAtZero: true,
+                max: 120,
+                ticks: { color: "#ffffff" }
+            }
+        }
+    }
+});
+
+/* ===== Faculty Workload Chart ===== */
+new Chart(document.getElementById("facultyChart"), {
+    type: "bar",
+    data: {
+        labels: facLabels,
+        datasets: [{
+            label: "Workload %",
+            data: facValues,
+            backgroundColor: "rgba(0,224,164,0.75)",
+            borderRadius: 8
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                labels: { color: "#ffffff" }
+            }
+        },
+        scales: {
+            x: {
+                ticks: { color: "#ffffff" }
+            },
+            y: {
+                beginAtZero: true,
+                max: 150,
+                ticks: { color: "#ffffff" }
+            }
+        }
+    }
+});
+
+</script>
+{% endblock %}

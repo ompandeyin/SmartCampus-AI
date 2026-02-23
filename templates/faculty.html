@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% set title = "Faculty" %}
+{% block content %}
+
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card soft">
+      <div class="card-body">
+        <h5>Add Faculty</h5>
+        <form method="post">
+          <label class="form-label">Name</label>
+          <input class="form-control" name="name" placeholder="Dr. Sharma" required>
+
+          <label class="form-label mt-2">Department</label>
+          <input class="form-control" name="department" placeholder="CSE">
+
+          <label class="form-label mt-2">Max Weekly Hours</label>
+          <input class="form-control" name="max_weekly_hours" placeholder="18">
+
+          <button class="btn btn-dark mt-3 w-100"><i class="bi bi-plus-circle"></i> Add</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card soft">
+      <div class="card-body">
+        <h5>All Faculty</h5>
+        <table class="table table-hover align-middle">
+          <thead><tr><th>Name</th><th>Dept</th><th>Max hrs</th><th class="text-end">Action</th></tr></thead>
+          <tbody>
+          {% for f in faculty %}
+            <tr>
+              <td>{{ f.name }}</td>
+              <td>{{ f.department }}</td>
+              <td>{{ f.max_weekly_hours }}</td>
+              <td class="text-end">
+                <a class="btn btn-sm btn-outline-danger" href="{{ url_for('delete_faculty', faculty_id=f.id) }}"
+                   onclick="return confirm('Delete faculty?');"><i class="bi bi-trash"></i></a>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% set title = "Sessions" %}
+{% block content %}
+
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card soft">
+      <div class="card-body">
+        <h5>Add Class Session</h5>
+        <form method="post">
+          <label class="form-label">Course</label>
+          <select class="form-select" name="course_id" required>
+            <option value="">Select Course</option>
+            {% for c in courses %}
+              <option value="{{ c.id }}">{{ c.code }} - {{ c.title }}</option>
+            {% endfor %}
+          </select>
+
+          <label class="form-label mt-2">Faculty</label>
+          <select class="form-select" name="faculty_id" required>
+            <option value="">Select Faculty</option>
+            {% for f in faculty %}
+              <option value="{{ f.id }}">{{ f.name }}</option>
+            {% endfor %}
+          </select>
+
+          <label class="form-label mt-2">Classroom</label>
+          <select class="form-select" name="classroom_id" required>
+            <option value="">Select Room</option>
+            {% for r in rooms %}
+              <option value="{{ r.id }}">{{ r.room_label }} (cap {{ r.capacity }})</option>
+            {% endfor %}
+          </select>
+
+          <div class="row mt-2">
+            <div class="col">
+              <label class="form-label">Day</label>
+              <select class="form-select" name="day_of_week" required>
+                <option>Mon</option><option>Tue</option><option>Wed</option>
+                <option>Thu</option><option>Fri</option><option>Sat</option><option>Sun</option>
+              </select>
+            </div>
+            <div class="col">
+              <label class="form-label">Start</label>
+              <input type="time" class="form-control" name="start_time" required>
+            </div>
+            <div class="col">
+              <label class="form-label">End</label>
+              <input type="time" class="form-control" name="end_time" required>
+            </div>
+          </div>
+
+          <label class="form-label mt-2">Expected Students</label>
+          <input class="form-control" name="expected_students" placeholder="50" value="0" required>
+
+          <button class="btn btn-dark mt-3 w-100"><i class="bi bi-plus-circle"></i> Add</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card soft">
+      <div class="card-body">
+        <h5>All Sessions</h5>
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr>
+              <th>Day</th><th>Time</th><th>Course</th><th>Faculty</th><th>Room</th><th>Util</th><th class="text-end">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for s in sessions %}
+            {% set util = (s.expected_students / s.capacity * 100) if s.capacity else 0 %}
+            <tr class="{% if s.expected_students > s.capacity %}table-danger{% elif util < 40 %}table-warning{% endif %}">
+              <td>{{ s.day_of_week }}</td>
+              <td>{{ s.start_time }} - {{ s.end_time }}</td>
+              <td>{{ s.course_code }}</td>
+              <td>{{ s.faculty_name }}</td>
+              <td>{{ s.block_name }}-{{ s.room_no }} ({{ s.capacity }})</td>
+              <td>{{ (util)|round(1) }}%</td>
+              <td class="text-end">
+                <a class="btn btn-sm btn-outline-danger" href="{{ url_for('delete_session', session_id=s.id) }}"
+                   onclick="return confirm('Delete session?');"><i class="bi bi-trash"></i></a>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        <small class="text-muted">
+          Red = Overcapacity, Yellow = Underutilized (&lt;40%).
+        </small>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

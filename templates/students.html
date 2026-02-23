@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% set title = "Students" %}
+{% block content %}
+
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card soft">
+      <div class="card-body">
+        <h5>Add Student</h5>
+        <form method="post">
+          <label class="form-label">Name</label>
+          <input class="form-control" name="name" placeholder="Meghana" required>
+
+          <label class="form-label mt-2">Program</label>
+          <input class="form-control" name="program" placeholder="B.Tech CSE">
+
+          <label class="form-label mt-2">Year</label>
+          <input class="form-control" name="year" placeholder="2">
+
+          <button class="btn btn-dark mt-3 w-100"><i class="bi bi-plus-circle"></i> Add</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card soft">
+      <div class="card-body">
+        <h5>All Students</h5>
+        <table class="table table-hover align-middle">
+          <thead><tr><th>Name</th><th>Program</th><th>Year</th><th class="text-end">Action</th></tr></thead>
+          <tbody>
+          {% for s in students %}
+            <tr>
+              <td>{{ s.name }}</td>
+              <td>{{ s.program }}</td>
+              <td>{{ s.year }}</td>
+              <td class="text-end">
+                <a class="btn btn-sm btn-outline-danger" href="{{ url_for('delete_student', student_id=s.id) }}"
+                   onclick="return confirm('Delete student?');"><i class="bi bi-trash"></i></a>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

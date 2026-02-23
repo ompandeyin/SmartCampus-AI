@@ -1,0 +1,209 @@
+:root{
+  --bg: #0a0f1f;
+  --primary: #4c6fff;
+  --secondary: #00e0a4;
+  --card: rgba(255,255,255,0.06);
+  --card2: rgba(255,255,255,0.09);
+  --text: rgba(255,255,255,0.92);
+  --muted: rgba(255,255,255,0.60);
+}
+
+*{
+  font-family: "Poppins", sans-serif;
+  transition: all 0.2s ease;
+}
+
+/* ===== BODY BACKGROUND ===== */
+body{
+  background:
+    radial-gradient(1200px 600px at 10% 10%, rgba(76,111,255,0.25), transparent 60%),
+    radial-gradient(1000px 500px at 90% 20%, rgba(0,224,164,0.18), transparent 60%),
+    radial-gradient(900px 400px at 50% 90%, rgba(255,97,214,0.15), transparent 60%),
+    var(--bg);
+  color: var(--text);
+}
+
+/* ===== LAYOUT ===== */
+.app-wrap{
+  display:flex;
+  min-height:100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  width: 260px;
+  padding: 20px;
+  background: linear-gradient(180deg,#0f172a,#0b1220);
+  border-right: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(14px);
+}
+
+.brand{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-bottom: 25px;
+}
+
+.logo{
+  width:48px;
+  height:48px;
+  border-radius: 14px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,var(--primary),#7c3aed);
+  font-size: 20px;
+  color:white;
+  box-shadow: 0 0 15px rgba(76,111,255,0.5);
+}
+
+.brand-title{
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.brand-sub{
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ===== NAV LINKS ===== */
+.nav .nav-link{
+  color: var(--muted);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 6px;
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.nav .nav-link:hover{
+  background: rgba(76,111,255,0.15);
+  color: var(--text);
+}
+
+.nav .nav-link.active{
+  background: linear-gradient(90deg,var(--primary),#7c3aed);
+  color:white;
+  box-shadow: 0 0 12px rgba(76,111,255,0.5);
+}
+
+/* ===== SIDEBAR FOOTER ===== */
+.sidebar-footer{
+  position: fixed;
+  bottom: 14px;
+  width: 220px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ===== CONTENT AREA ===== */
+.content{
+  flex:1;
+}
+
+/* ===== TOPBAR ===== */
+.topbar{
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  padding: 18px 22px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(14px);
+}
+
+.topbar-title{
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.topbar-pill{
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.06);
+  padding: 8px 14px;
+  border-radius: 999px;
+  color: var(--muted);
+}
+
+/* ===== CARDS ===== */
+.card.soft{
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 18px;
+  backdrop-filter: blur(14px);
+}
+
+.card.kpi{
+  background: var(--card2);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 18px;
+}
+
+.card.kpi:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+}
+
+/* ===== KPI TEXT ===== */
+.kpi-title{
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.kpi-value{
+  font-size: 26px;
+  font-weight: 600;
+}
+
+/* ===== TABLES ===== */
+.table{
+  color: var(--text) !important;
+}
+
+.table thead th{
+  color: var(--muted) !important;
+  border-color: rgba(255,255,255,0.10) !important;
+}
+
+.table td{
+  border-color: rgba(255,255,255,0.08) !important;
+}
+
+/* ===== FORMS ===== */
+.form-control, .form-select{
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  color: var(--text);
+  border-radius: 12px;
+}
+
+.form-control:focus, .form-select:focus{
+  border-color: var(--primary);
+  box-shadow: 0 0 10px rgba(76,111,255,0.4);
+}
+
+/* ===== BUTTON ===== */
+.btn-dark{
+  border-radius: 12px;
+}
+
+/* ===== TEXT FIX ===== */
+.card, .nav-link, label, h1,h2,h3,h4,h5,h6 {
+  color: var(--text);
+}
+
+/* ===== SELECTION FIX ===== */
+::selection {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* ===== AUTOFILL FIX ===== */
+input:-webkit-autofill,
+input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px rgba(255,255,255,0.06) inset !important;
+  -webkit-text-fill-color: var(--text) !important;
+}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% set title = "Courses" %}
+{% block content %}
+
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card soft">
+      <div class="card-body">
+        <h5>Add Course</h5>
+        <form method="post">
+          <label class="form-label">Code</label>
+          <input class="form-control" name="code" placeholder="CSE101" required>
+
+          <label class="form-label mt-2">Title</label>
+          <input class="form-control" name="title" placeholder="DBMS" required>
+
+          <label class="form-label mt-2">Department</label>
+          <input class="form-control" name="department" placeholder="CSE">
+
+          <label class="form-label mt-2">Credits</label>
+          <input class="form-control" name="credits" placeholder="3" required>
+
+          <button class="btn btn-dark mt-3 w-100"><i class="bi bi-plus-circle"></i> Add</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card soft">
+      <div class="card-body">
+        <h5>All Courses</h5>
+        <table class="table table-hover align-middle">
+          <thead><tr><th>Code</th><th>Title</th><th>Dept</th><th>Credits</th><th class="text-end">Action</th></tr></thead>
+          <tbody>
+          {% for c in courses %}
+            <tr>
+              <td>{{ c.code }}</td>
+              <td>{{ c.title }}</td>
+              <td>{{ c.department }}</td>
+              <td>{{ c.credits }}</td>
+              <td class="text-end">
+                <a class="btn btn-sm btn-outline-danger" href="{{ url_for('delete_course', course_id=c.id) }}"
+                   onclick="return confirm('Delete course?');"><i class="bi bi-trash"></i></a>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

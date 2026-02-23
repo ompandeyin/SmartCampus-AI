@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% set title = "Analytics" %}
+{% block content %}
+
+<div class="row g-3">
+  <div class="col-lg-12">
+    <div class="card soft">
+      <div class="card-body">
+        <h5>Classroom Utilization</h5>
+        <table class="table table-hover align-middle">
+          <thead><tr><th>Block</th><th>Room</th><th>Capacity</th><th>Sessions</th><th>Avg Util %</th></tr></thead>
+          <tbody>
+          {% for r in classroom_util %}
+            <tr class="{% if r.avg_util_percent and r.avg_util_percent > 100 %}table-danger{% elif r.avg_util_percent and r.avg_util_percent < 40 %}table-warning{% endif %}">
+              <td>{{ r.block_name }}</td>
+              <td>{{ r.room_no }}</td>
+              <td>{{ r.capacity }}</td>
+              <td>{{ r.total_sessions }}</td>
+              <td>{{ r.avg_util_percent if r.avg_util_percent is not none else 0 }}%</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card soft">
+      <div class="card-body">
+        <h5>Block Utilization</h5>
+        <table class="table table-hover align-middle">
+          <thead><tr><th>Block</th><th>Total Sessions</th><th>Avg Util %</th></tr></thead>
+          <tbody>
+          {% for b in block_util %}
+            <tr>
+              <td>{{ b.block_name }}</td>
+              <td>{{ b.total_sessions_in_block }}</td>
+              <td>{{ b.avg_block_utilization_percent }}%</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6">
+    <div class="card soft">
+      <div class="card-body">
+        <h5>Faculty Workload</h5>
+        <table class="table table-hover align-middle">
+          <thead><tr><th>Name</th><th>Dept</th><th>Hours</th><th>Max</th><th>%</th></tr></thead>
+          <tbody>
+          {% for f in faculty_workload %}
+            <tr class="{% if f.workload_percent > 100 %}table-danger{% elif f.workload_percent < 30 and f.total_hours > 0 %}table-warning{% endif %}">
+              <td>{{ f.name }}</td>
+              <td>{{ f.department }}</td>
+              <td>{{ f.total_hours }}</td>
+              <td>{{ f.max_weekly_hours }}</td>
+              <td>{{ f.workload_percent }}%</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        <small class="text-muted">Red = overload (&gt;100%), Yellow = very low load (&lt;30%).</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% set title = "Classrooms" %}
+{% block content %}
+
+<div class="row g-3">
+  <div class="col-lg-5">
+    <div class="card soft">
+      <div class="card-body">
+        <h5>Add Classroom</h5>
+        <form method="post">
+          <label class="form-label">Block</label>
+          <select class="form-select" name="block_id" required>
+            <option value="">Select Block</option>
+            {% for b in blocks %}
+              <option value="{{ b.id }}">{{ b.name }}</option>
+            {% endfor %}
+          </select>
+
+          <label class="form-label mt-2">Room No</label>
+          <input class="form-control" name="room_no" placeholder="101" required>
+
+          <label class="form-label mt-2">Capacity</label>
+          <input class="form-control" name="capacity" placeholder="60" required>
+
+          <div class="form-check mt-2">
+            <input class="form-check-input" type="checkbox" name="has_projector" id="p">
+            <label class="form-check-label" for="p">Projector</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="has_ac" id="a">
+            <label class="form-check-label" for="a">AC</label>
+          </div>
+
+          <button class="btn btn-dark mt-3 w-100"><i class="bi bi-plus-circle"></i> Add</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card soft">
+      <div class="card-body">
+        <h5>All Classrooms</h5>
+        <table class="table table-hover align-middle">
+          <thead>
+            <tr><th>Block</th><th>Room</th><th>Capacity</th><th>Features</th><th class="text-end">Action</th></tr>
+          </thead>
+          <tbody>
+          {% for r in classrooms %}
+            <tr>
+              <td>{{ r.block_name }}</td>
+              <td>{{ r.room_no }}</td>
+              <td>{{ r.capacity }}</td>
+              <td>
+                {% if r.has_projector %}<span class="badge text-bg-info">Projector</span>{% endif %}
+                {% if r.has_ac %}<span class="badge text-bg-success">AC</span>{% endif %}
+              </td>
+              <td class="text-end">
+                <a class="btn btn-sm btn-outline-danger" href="{{ url_for('delete_classroom', room_id=r.id) }}"
+                   onclick="return confirm('Delete classroom?');">
+                  <i class="bi bi-trash"></i>
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
